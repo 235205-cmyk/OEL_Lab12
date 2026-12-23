@@ -1,4 +1,5 @@
 # Lab 12: Bike Demand Planner
+
 Live app: https://velocity-bike-demand-235205.streamlit.app/
 
 **Student:** Maiza Fatima (235205)
@@ -11,7 +12,7 @@ A bicycle rental operator's staff must decide when to arrange extra bicycles. Th
 ## Data
 UCI Bike Sharing Dataset, `hour.csv` (Fanaee-T, 2013), Washington, D.C., 2011-2012: https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset
 
-Download it and place `hour.csv` in the project folder, next to `train_model.py`.
+`hour.csv` is included in this folder, next to `train_model.py`.
 
 | Input | Unit / range |
 |---|---|
@@ -93,7 +94,6 @@ Linear Regression can give a negative number, so the app shows 0 in that case.
 The data are from one city in 2011-2012 and use recorded weather, not forecasts. Demand grew over time and events are not included.
 
 ## Screenshots
-Add the three images to a `screenshots` folder.
 
 ![Below cutoff](screenshots/below.png)
 ![At or above cutoff](screenshots/above.png)
