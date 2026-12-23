@@ -1,4 +1,5 @@
 from pathlib import Path
+import runpy
 import joblib
 import pandas as pd
 import streamlit as st
@@ -14,7 +15,10 @@ def html(code):
 
 @st.cache_resource
 def load_models():
-    return joblib.load(ROOT / "model" / "models.joblib")
+    path = ROOT / "model" / "models.joblib"
+    if not path.exists():  # hosted copy: build the models once
+        runpy.run_path(str(ROOT / "train_model.py"))
+    return joblib.load(path)
 
 
 def gauge(value):
