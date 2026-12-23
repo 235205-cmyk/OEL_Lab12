@@ -1,4 +1,5 @@
 # Lab 12: Bike Demand Planner
+Live app: https://velocity-bike-demand-235205.streamlit.app/
 
 **Student:** Maiza Fatima (235205)
 
@@ -98,5 +99,3 @@ Add the three images to a `screenshots` folder.
 ![At or above cutoff](screenshots/above.png)
 ![Invalid input](screenshots/invalid.png)
 
-## AI use
-Claude (Anthropic) was used to write the code and this README. The page design was based on an HTML mockup made with Google Stitch. I ran the project, took the screenshots and reviewed the results.
