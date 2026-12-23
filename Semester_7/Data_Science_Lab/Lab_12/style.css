@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Albert+Sans:wght@600;700&family=Commissioner:wght@400;500;600&family=Spline+Sans+Mono:wght@500;700&display=swap');
+html {scroll-behavior:smooth}
+.stApp {background-color:#080E1A; background-image:
+ radial-gradient(circle at 70% 12%,rgba(0,229,255,.14),transparent 45%), radial-gradient(circle at 15% 60%,rgba(41,121,255,.10),transparent 50%),
+ linear-gradient(to right,rgba(132,147,150,.05) 1px,transparent 1px), linear-gradient(to bottom,rgba(132,147,150,.05) 1px,transparent 1px);
+ background-size:100% 100%,100% 100%,48px 48px,48px 48px; font-family:Commissioner,sans-serif}
+header[data-testid="stHeader"] {background:transparent}
+.block-container {max-width:1200px; padding-top:2rem}
+h1,h2,h3 {font-family:'Albert Sans',sans-serif !important}
+.nav {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid #3B494C55; padding-bottom:14px; margin-bottom:28px}
+.nav a {color:#BAC9CC !important; text-decoration:none; margin:0 12px; font-weight:600}
+.nav a:hover {color:#00E5FF !important}
+.brand {font:700 18px 'Albert Sans'; color:#DDE2F4}
+.pill {display:inline-block; padding:5px 13px; border-radius:99px; background:#1A202Ccc; border:1px solid #00E5FF55; color:#C3F5FF; font:500 12px 'Spline Sans Mono',monospace}
+.hero h1 {font-size:clamp(34px,4.6vw,56px); line-height:1.1; margin:16px 0}
+.hero p, .sub {color:#BAC9CC; font-size:16px}
+.cta {display:inline-block; margin:8px 10px 0 0; padding:13px 26px; border-radius:99px; font-weight:600; text-decoration:none !important; border:1px solid #3B494C; color:#DDE2F4 !important}
+.cta.main {background:#00E5FF; color:#00363D !important; border:none; animation:pulse 3s ease-in-out infinite}
+@keyframes pulse {0%,100%{box-shadow:0 0 18px #00E5FF55} 50%{box-shadow:0 0 34px #00E5FFaa}}
+[data-testid="stForm"], .card {background:#1A202Cbf; border:1px solid #3B494C88; border-radius:20px; box-shadow:0 16px 48px rgba(0,0,0,.45); padding:26px}
+.card {margin-bottom:18px; transition:.22s}
+.card:hover {transform:translateY(-3px); border-color:#00E5FF66}
+.card h3 {font-size:18px; margin:0; padding:0}
+.mono {font:500 12px 'Spline Sans Mono',monospace; color:#C3F5FF}
+.big {font:700 48px 'Spline Sans Mono',monospace; text-align:center; margin-top:-12px}
+.big span {font:400 13px Commissioner; color:#BAC9CC}
+.banner {margin-top:16px; padding:16px; border-radius:12px; font-size:13px; color:#BAC9CC}
+.banner b {display:block; font:600 18px 'Albert Sans'}
+.high {background:#F59E0B26; border:1px solid #F59E0B80} .high b {color:#F59E0B}
+.ok {background:#10B98126; border:1px solid #10B98180} .ok b {color:#10B981}
+.idle {background:#2F354266; border:1px solid #3B494C}
+[data-testid="stWidgetLabel"] p {font-weight:600; color:#DDE2F4}
+[data-testid="stFormSubmitButton"] button {width:100%; border-radius:99px; border:none; padding:.75rem}
+[data-testid="stFormSubmitButton"] button[kind*="primary"] {background:#00E5FF; animation:pulse 3s ease-in-out infinite}
+[data-testid="stFormSubmitButton"] button[kind*="primary"] p {color:#00363D; font-weight:700; letter-spacing:1px}
+.foot {border-top:1px solid #3B494C55; margin-top:50px; padding-top:18px; color:#849396; font-size:13px}

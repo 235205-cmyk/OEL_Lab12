@@ -1,0 +1,5 @@
+model/
+.venv/
+venv/
+__pycache__/
+hour.csv

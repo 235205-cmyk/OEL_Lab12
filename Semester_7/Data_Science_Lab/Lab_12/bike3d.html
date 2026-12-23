@@ -1,0 +1,29 @@
+<body style="margin:0;background:transparent;overflow:hidden">
+<div style="height:418px;border:1px solid #3B494C88;border-radius:28px;background:#151C2880;position:relative">
+<canvas id="c" style="width:100%;height:100%;cursor:grab"></canvas>
+<div style="position:absolute;top:14px;left:16px;color:#C3F5FF;font:12px monospace">3D BIKE PREVIEW · DRAG TO ORBIT</div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+const c=document.getElementById('c'),T=THREE,r=new T.WebGLRenderer({canvas:c,antialias:true,alpha:true});
+const s=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,100);cam.position.set(0,1.1,5.2);cam.lookAt(0,0,0);
+function size(){r.setPixelRatio(devicePixelRatio);r.setSize(c.clientWidth,c.clientHeight,false);cam.aspect=c.clientWidth/c.clientHeight;cam.updateProjectionMatrix()}
+size();onresize=size;
+s.add(new T.AmbientLight(0x6a7a99,1.4));
+[[0x00e5ff,3,3,4,3],[0x2979ff,2.4,-4,2,-3]].forEach(a=>{const l=new T.DirectionalLight(a[0],a[1]);l.position.set(a[2],a[3],a[4]);s.add(l)});
+const bike=new T.Group();s.add(bike);
+const mat=(o)=>new T.MeshStandardMaterial(o);
+const frame=mat({color:0x8fb4e8,emissive:0x1c3a6e,metalness:.3,roughness:.35}),cyan=mat({color:0x00e5ff,emissive:0x00a8c6,emissiveIntensity:.8}),tire=mat({color:0x0a0f18});
+function tube(a,b,w,m){const p=new T.Vector3(...a,0),d=new T.Vector3(...b,0).sub(p),x=new T.Mesh(new T.CylinderGeometry(w,w,d.length(),16),m);
+x.position.copy(p).addScaledVector(d,.5);x.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());bike.add(x)}
+const wheels=[-1.15,1.15].map(px=>{const g=new T.Group();g.position.set(px,-.35,0);
+g.add(new T.Mesh(new T.TorusGeometry(.68,.055,16,48),tire),new T.Mesh(new T.TorusGeometry(.61,.018,12,48),cyan));
+for(let i=0;i<8;i++){const k=new T.Mesh(new T.CylinderGeometry(.008,.008,1.22,6),frame);k.rotation.z=i*Math.PI/8;g.add(k)}bike.add(g);return g});
+[[-1.15,-.35,-.25,-.35],[-1.15,-.35,-.42,.55],[-.25,-.35,-.48,.72],[-.25,-.35,.72,.52],[-.42,.55,.68,.62],[.66,.72,.76,.42]].forEach(q=>tube([q[0],q[1]],[q[2],q[3]],.038,frame));
+tube([.74,.48],[1.15,-.35],.032,cyan);tube([-.55,.75],[-.3,.76],.045,frame);tube([.66,.72],[.74,.88],.028,frame);
+const bar=new T.Mesh(new T.CylinderGeometry(.024,.024,.64,12),cyan);bar.position.set(.74,.88,0);bar.rotation.x=Math.PI/2;bike.add(bar);
+const ring=new T.Mesh(new T.RingGeometry(1.65,1.72,64),new T.MeshBasicMaterial({color:0x00e5ff,side:2,transparent:true,opacity:.45}));
+ring.rotation.x=-Math.PI/2;ring.position.y=-1.08;s.add(ring);
+let drag=false,px=0,rot=-.35;c.onpointerdown=e=>{drag=true;px=e.clientX};onpointerup=()=>drag=false;
+onpointermove=e=>{if(drag){rot+=(e.clientX-px)*.008;px=e.clientX}};
+(function a(){requestAnimationFrame(a);if(!drag)rot+=.0035;bike.rotation.y=rot;wheels.forEach(w=>w.rotation.z-=.015);r.render(s,cam)})();
+</script></body>
